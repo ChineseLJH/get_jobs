@@ -1,5 +1,5 @@
 // This function is serialized by chrome.scripting and runs in the current tab.
-export function readCurrentJob() {
+globalThis.getJobsReadCurrentJob = function readCurrentJob() {
   const host = location.hostname;
   if (host !== "zhipin.com" && !host.endsWith(".zhipin.com")) {
     throw new Error("请先打开 BOSS 直聘的岗位详情。");
@@ -24,4 +24,4 @@ export function readCurrentJob() {
   const title = panel?.querySelector(".job-name, .job-title, .name h1, h1")?.innerText.trim()
     || (location.pathname.startsWith("/job_detail/") ? document.querySelector(".job-banner h1")?.innerText.trim() : "");
   return { title, description: description.innerText.trim() };
-}
+};
