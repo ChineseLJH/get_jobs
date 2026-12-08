@@ -30,7 +30,12 @@ export async function generateGreeting(job, config) {
     throw new Error(`Ollama 拒绝了请求。请在 OLLAMA_ORIGINS 中加入 chrome-extension://${chrome.runtime.id}。`);
   }
 
-  const data = await response.json();
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error(`Ollama 返回了无法读取的响应（HTTP ${response.status}）。`);
+  }
   if (!response.ok) throw new Error(data.error || `Ollama 返回 HTTP ${response.status}。`);
   const draft = data.message?.content?.trim();
   if (!draft) throw new Error("模型没有返回招呼语，请重试。");

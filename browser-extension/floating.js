@@ -79,9 +79,14 @@
     status.textContent = "正在读取岗位详情…";
 
     try {
-      const job = globalThis.getJobsReadCurrentJob();
+      const job = await globalThis.getJobsReadCurrentJob();
       status.textContent = job.title ? `正在生成 · ${job.title}` : "正在用本地模型生成…";
-      const response = await chrome.runtime.sendMessage({ type: "getjobs:generate-greeting", job });
+      let response;
+      try {
+        response = await chrome.runtime.sendMessage({ type: "getjobs:generate-greeting", job });
+      } catch (error) {
+        throw new Error(`扩展通信失败。请刷新 BOSS 页面后重试。（${error.message}）`);
+      }
       if (!response?.draft) throw new Error(response?.error || "扩展没有返回草稿，请刷新网页后重试。");
 
       output.value = response.draft;

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GetJobs 招呼语",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "description": "读取当前 BOSS 岗位详情，在本机 Ollama 生成招呼语草稿。",
   "permissions": [
     "activeTab",
