@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetJobs 招呼语</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <h1>岗位招呼语</h1>
+  <p id="status" role="status"></p>
+  <section id="result" hidden>
+    <label for="draft">草稿</label>
+    <textarea id="draft" rows="4"></textarea>
+    <button id="copy" type="button">复制</button>
+  </section>
+  <button id="generate" type="button" disabled>生成招呼语</button>
+  <details id="settings">
+    <summary>本地模型和提示词</summary>
+    <form id="config">
+      <label for="model">Ollama 模型</label>
+      <input id="model" value="qwen3:8b" required>
+      <label for="prompt">提示词</label>
+      <textarea id="prompt" rows="7" placeholder="粘贴个人背景与招呼语要求。可保留 {{selection}} 作为 JD 占位符。" required></textarea>
+      <button>保存设置</button>
+    </form>
+  </details>
+</body>
+</html>
